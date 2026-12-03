@@ -767,11 +767,11 @@ hr { border: 0; border-top: 1px solid var(--line); }
       <div class="pill">NFL Week 13 · Dec. 3–7, 2026</div><div id="cloudBadge" style="float:right;margin-top:2px"></div>
       <h1>Start/Sit Lab: Week 13</h1>
       <div id="scorebug" hidden></div>
-      <p class="sub" tabindex="0" onclick="this.classList.toggle('open')">Lineups, matchup grades, usage, trades and your whole league in one place. Week 13 (Dec. 3–7). Data as of Tuesday, Dec. 1: every Week 12 game is final and in the official stat feed; season averages, usage, recent form, snaps, red-zone shares, defense-vs-position grades, splits and yards after the catch run through Week 12. Week 12 lineups and results are in League → History, Standings and Week recap, and its projection accuracy is under Players → Accuracy. Week 13 projected team points are in (market consensus, Nov. 30); injury reports and forecasts come in as they are published, starting with Tuesday’s report for the Chiefs and Rams. Byes: Ravens, Colts, Raiders, Jets.</p>
+      <p class="sub" tabindex="0" onclick="this.classList.toggle('open')">Lineups, matchup grades, usage, trades and your whole league in one place. Week 13 (Dec. 3–7). Data as of Tuesday, Dec. 1: every Week 12 game is final and in the official stat feed; season averages, usage, recent form, snaps, red-zone shares, defense-vs-position grades, splits and yards after the catch run through Week 12. Week 12 lineups and results are in League → History, Standings and Week recap, and its projection accuracy is under Players → Accuracy. Week 13 projected team points are in (market consensus, Nov. 30), with Thursday’s injury news: Walker cleared for tonight, Washington a second straight DNP, Purdy and Christian Watson limited and trending up, Mike Evans and Deebo Samuel not practicing, Deshaun Watson out for the season. Byes: Ravens, Colts, Raiders, Jets.</p>
     </div>
   </header>
   <div id="viewNote" class="panel" hidden style="margin-bottom:8px;border-left:4px solid var(--accent);padding:8px 12px;font-size:13.5px"></div>
-  <div id="weekBar" class="weekbar"><div class="seg season-seg" role="group" aria-label="Season"><button type="button" data-season="2026" aria-pressed="true" title="This season: lineups, players, league, everything live">2026 season</button><button type="button" data-season="2027" aria-pressed="false" title="Next season: the draft board, and next year’s pages as they are built">2027 season</button></div><span class="wb-title">Start/Sit Lab</span><label class="wb-week" for="wbSel" style="display:inline-flex;align-items:center;gap:4px">Week <select id="wbSel" aria-label="Week to view"></select></label><span class="wb-sub" id="wbSub"></span><button type="button" class="btn ghost small" id="findBtn" style="margin-left:auto" title="Find any stat, column, page or player (press /)">🔍 Find</button><button type="button" class="btn ghost small" id="changeTeamBtn" style="display:none" title="Chose the wrong team? Go back to the team chooser">Change team</button><span class="wb-build" id="buildStamp">build Dec 01, 15:29</span></div>
+  <div id="weekBar" class="weekbar"><div class="seg season-seg" role="group" aria-label="Season"><button type="button" data-season="2026" aria-pressed="true" title="This season: lineups, players, league, everything live">2026 season</button><button type="button" data-season="2027" aria-pressed="false" title="Next season: the draft board, and next year’s pages as they are built">2027 season</button></div><span class="wb-title">Start/Sit Lab</span><label class="wb-week" for="wbSel" style="display:inline-flex;align-items:center;gap:4px">Week <select id="wbSel" aria-label="Week to view"></select></label><span class="wb-sub" id="wbSub"></span><button type="button" class="btn ghost small" id="findBtn" style="margin-left:auto" title="Find any stat, column, page or player (press /)">🔍 Find</button><button type="button" class="btn ghost small" id="changeTeamBtn" style="display:none" title="Chose the wrong team? Go back to the team chooser">Change team</button><span class="wb-build" id="buildStamp">build Dec 03, 15:14</span></div>
 
   <div id="claimBox" hidden></div>
   <nav class="tabs groups" id="groupNav" role="tablist" aria-label="Main sections">
@@ -896,18 +896,29 @@ var EXAMPLE_ROSTER = ["brock-purdy","jahmyr-gibbs","chuba-hubbard","jaylen-warre
 
 /* Injury status (Wed/Thu practice reports, Nov. 11–12). OUT, DOUBTFUL, QUESTIONABLE, LIMITED */
 var INJ = {
+  "jakobi-meyers": { s: "QUESTIONABLE", n: "Ankle. Limited Wednesday; in line for a bigger target share if Washington sits." },
+  "caleb-williams": { s: "QUESTIONABLE", n: "Abdomen. Listed on the Bears’ report this week; expected to play vs Jacksonville barring a setback." },
+  "deebo-samuel": { s: "QUESTIONABLE", n: "Did not practice Wednesday for San Francisco." },
+  "mike-evans": { s: "QUESTIONABLE", n: "Did not practice Wednesday for San Francisco; watch Thursday and Friday." },
+  "luther-burden-iii": { s: "QUESTIONABLE", n: "Listed on the Bears’ first Week 13 report; status for the Jaguars game open." },
+  "colston-loveland": { s: "OUT", n: "Left knee, hurt in the first quarter on Thanksgiving and carted to the locker room; the Bears call him week-to-week and injured reserve (four weeks minimum) is possible. Not practicing this week." },
+  "deshaun-watson": { s: "OUT", n: "Fractured tibial plateau and ligament damage in the left knee; out for the season. Shedeur Sanders starts for Cleveland." },
+  "devonta-smith": { s: "QUESTIONABLE", n: "Bruised tailbone from Thursday; listed for the Cardinals game." },
+  "cam-skattebo": { s: "QUESTIONABLE", n: "Left calf. Listed after Sunday; status for the 49ers game open." },
+  "ollie-gordon-ii": { s: "QUESTIONABLE", n: "Knee, tweaked Sunday vs the Jets; he returned and finished with 23 touches, a good sign. Monitor Wednesday’s practice." },
+  "joe-burrow": { s: "QUESTIONABLE", n: "Left medial ankle sprain from Sunday (less severe than Purdy’s); nobody expects him to miss the Browns game." },
   "harrison-butker": { s: "OUT", n: "Replaced for Thursday night at the Rams; Justin Tucker is being elevated from the practice squad to kick." },
   "tyler-shough": { s: "QUESTIONABLE", n: "Right (throwing) shoulder, hurt in the third quarter Sunday at Cincinnati; status for the Packers game open." },
-  "christian-watson": { s: "QUESTIONABLE", n: "Concussion from Wednesday night’s game; with 11 days before the Saints game he has a good chance to clear the protocol. Wednesday’s report is the first signal." },
-  "tee-higgins": { s: "QUESTIONABLE", n: "Inactive Sunday at Cincinnati’s game vs New Orleans; status for Week 13 unclear. Missed Week 12; Week 13 status comes with Wednesday’s practice report." },
-  "parker-washington": { s: "QUESTIONABLE", n: "Shoulder (AC joint), aggravated at practice on Nov. 26; missed Week 12 and Coen calls him week-to-week. Wednesday’s practice decides the trip to Chicago; Meyers and Brian Thomas Jr. absorb his targets if he sits." },
+  "christian-watson": { s: "QUESTIONABLE", n: "Concussion and ribs. Limited Wednesday and Thursday; the long week gives him a good chance to clear for the Saints game." },
+  "tee-higgins": { s: "QUESTIONABLE", n: "Still sidelined after missing Week 12; his status for Cleveland is less certain than Burrow’s." },
+  "parker-washington": { s: "DOUBTFUL", n: "Shoulder (AC joint). Did not practice Wednesday or Thursday; a third straight DNP Friday would rule him out at Chicago. Meyers (ankle, limited) and Josh Cameron pick up the targets if he sits." },
   "carson-beck": { s: "QUESTIONABLE", n: "Back spasms. Will not practice Wednesday; Josh Johnson is on track to start again vs Washington. Missed Week 12; Week 13 status comes with Wednesday’s practice report." },
-  "a-j-brown": { s: "QUESTIONABLE", n: "Hamstring. Did not practice Wednesday for New England; Sunday at the Chargers." },
-  "brock-purdy": { s: "QUESTIONABLE", n: "Mid-ankle sprain. Missed Week 12 (the swelling surprised the team); the 49ers will not know about Sunday at the Giants until he tries to practice. Mac Jones starts if not." },
+  "a-j-brown": { s: "OUT", n: "Hamstring. Placed on injured reserve; out at least four games." },
+  "brock-purdy": { s: "QUESTIONABLE", n: "Mid-ankle sprain. Limited Wednesday and Thursday, a step forward; Mac Jones is also managing an ankle. Friday decides the Giants game." },
   "omar-cooper-jr": { s: "QUESTIONABLE", n: "Ankle. Listed for Sunday at Miami." },
   "aaron-rodgers": { s: "QUESTIONABLE", n: "Benched Tuesday night and released Wednesday after criticizing the coaching staff; Mason Rudolph starts Friday vs Denver. Missed Week 12; Week 13 status comes with Wednesday’s practice report." },
   "dallas-goedert": { s: "QUESTIONABLE", n: "Shin. Listed for Thursday at Dallas." },
-  "j-k-dobbins": { s: "QUESTIONABLE", n: "Suspended for Week 12 (Friday at Pittsburgh). Missed Week 12; Week 13 status comes with Wednesday’s practice report." },
+  "j-k-dobbins": { s: "OUT", n: "Waived by Denver on Dec. 2 after a one-game suspension for conduct detrimental to the team; he has to clear waivers before he can sign anywhere, so no game this week." },
   "kyren-williams": { s: "QUESTIONABLE", n: "Toe. Questionable for Wednesday night vs Green Bay." },
   "saquon-barkley": { s: "QUESTIONABLE", n: "Neck (stinger) after Sunday’s win; the Eagles say he would have been a full participant Wednesday. Expected to play Thursday at Dallas." },
   "justin-herbert": { s: "QUESTIONABLE", n: "Concussion protocol. Status for Sunday vs New England unclear; rookie DJ Uiagalelei starts if he is not cleared." },
@@ -928,7 +939,6 @@ var INJ = {
   "jaylin-noel": { s: "OUT", n: "Toe. Out for the season." },
   "jeremiyah-love": { s: "OUT", n: "Ankle. On injured reserve." },
   "josh-jacobs": { s: "QUESTIONABLE", n: "Fractured finger. Returned to practice but is not expected to play Wednesday night at the Rams; Kaleb Johnson leads the backfield." },
-  "kenneth-walker-iii": { s: "QUESTIONABLE", n: "Groin. Missed Week 12; Week 13 status comes with Wednesday’s practice report." },
   "lamar-jackson": { s: "OUT", n: "Thumb surgery (fracture and dislocation). On IR." },
   "malik-willis": { s: "OUT", n: "Groin. Placed on IR; Kyle McCord starts for Miami." },
   "marvin-harrison-jr": { s: "QUESTIONABLE", n: "Hamstring. Back at practice Wednesday for the first time in weeks; status for the Giants game open." },
@@ -937,7 +947,6 @@ var INJ = {
   "puka-nacua": { s: "OUT", n: "MCL surgery this week; McVay says a couple of months and the Rams are planning without him. Also serving a three-game suspension on IR." },
   "rj-harvey": { s: "OUT", n: "Knee. On injured reserve." },
   "romeo-doubs": { s: "OUT", n: "Shoulder. On injured reserve." },
-  "sam-darnold": { s: "QUESTIONABLE", n: "Quadriceps and rib. Expected to practice in full Wednesday and start Sunday at San Francisco, per Rapoport and Schefter; a lift for Smith-Njigba." },
   "tank-bigsby": { s: "OUT", n: "Abdomen. On injured reserve." },
   "terrance-ferguson": { s: "QUESTIONABLE", n: "Ankle. On injured reserve. Missed Week 12; Week 13 status comes with Wednesday’s practice report." },
   "terry-mclaurin": { s: "OUT", n: "Knee. Out for the season." },
@@ -960,8 +969,8 @@ var PLAY = { OUT:0, DOUBTFUL:0.2, QUESTIONABLE:0.75, LIMITED:0.92 };
 
 /* Role and snap changes I could source. adj is a small projection nudge. */
 var ROLE = {
-  "kenneth-walker-iii": { adj:-0.12, n:"Emmett Johnson ran for 35.1 points on 22 carries last week and 25.3 the week before. When Walker returns from the groin injury, expect a split rather than his old 87% red-zone share." },
-  "emmett-johnson": { adj:0.10, n:"Starts again while Walker is out and has earned a real share of the backfield when Walker is back." },
+  "kenneth-walker-iii": { adj:-0.25, n:"First game back from a three-game groin absence on a short week; Reid expects to ease him in, and Emmett Johnson earned a lasting share (35.1, 25.3, 24.3, 19.6 in his starts). Expect a split." },
+  "emmett-johnson": { adj:0.15, n:"Kenneth Walker is expected back Thursday night, so this is priced as a split: above Johnson’s season average (which includes his backup weeks) but well below the 25-point starts he had with Walker out. He out-touched Walker in Week 12, so the role is real." },
   "trey-mcbride": { adj:0.04, n:"Michael Wilson is out for the season and rookie Carson Beck replaces Minshew (torn UCL). McBride is the clear top target, but the QB is a downgrade." },
   "kyren-williams": { adj:0.03, n:"Nacua and Adams are out, so the Rams lean on the run game and both backs in the passing game. Arizona is a soft run matchup." },
   "blake-corum": { adj:0.03, n:"Same Rams shift: more run-heavy script and more involvement as a receiver with no Nacua or Adams." },
@@ -995,9 +1004,7 @@ var ROLE = {
   "jacoby-brissett": { adj:0, n:"Traded from Arizona to Baltimore. Expected to start with Lamar Jackson on IR and Huntley out for the season." },
   "kirk-cousins": { adj:0, n:"Traded from the Raiders to the Vikings at the deadline. His season average comes from Las Vegas." },
   "drew-lock": { adj:0, n:"Starting for Sam Darnold (ribs, quad). His own season stats were not loaded, so this is an estimate. Expected to play despite an oblique issue." },
-  "kenneth-walker-iii": { adj:0, n:"Ruled out Saturday with a groin injury that is not believed to be long-term; Emmett Johnson leads the Chiefs’ backfield this week." },
   "audric-estim": { adj:-0.25, n:"Travis Etienne was activated from IR Saturday and is expected to play, so Estimé goes back to a shared backfield after leading it the past two weeks." },
-  "emmett-johnson": { adj:0.85, thru:10, n:"Kenneth Walker (groin) was ruled out Saturday, so Johnson takes the lead role in Kansas City with only Ben VanSumeren behind him. His season average reflects a backup role, so the projection is raised toward a lead-back workload." },
   "christian-watson": { adj:0, n:"Packers lose Josh Jacobs (fractured finger, up to three weeks). Kaleb Johnson and Pierre Strong share the backfield." },
   "jonathan-taylor": { adj:0, n:"Stayed with Indianapolis at the deadline. Josh Downs was traded to Kansas City and Alec Pierce is on IR, which leaves a thin receiver room." }
 };
@@ -1129,16 +1136,16 @@ var WEATHER = {
 };
 /* Role and snap notes by team, shown on the report tab */
 var TEAM_NOTES = [
-  ["JAX","Parker Washington (AC joint) and Bhayshul Tuten (ankle) were both inactive Sunday; Washington is week-to-week and Wednesday’s practice decides the Chicago trip (Bears −3.5, total 49.5)."],
-  ["KC","Kenneth Walker III returned against Buffalo but Emmett Johnson still led the backfield in a 13–10 loss; Harrison Butker is being replaced by Justin Tucker for Thursday night at the Rams (Chiefs −1.5, total 43.5, the week’s lowest)."],
+  ["JAX","Parker Washington (AC joint) ran this week but will not practice Wednesday; still week-to-week with two practices left before Chicago. Tuten (ankle) also missed Week 12. Meyers and Brian Thomas Jr. are the receivers if Washington sits."],
+  ["KC","Kenneth Walker III carries no designation and plays Thursday night at the Rams after three games out, in a split with Emmett Johnson. Two starting offensive linemen (Trey Smith, Jaylon Moore) are out, a knock on the whole run game. Justin Tucker kicks for Butker. Chiefs 22.5 projected points, the week’s lowest game total."],
   ["LV","Brock Bowers (ankle) missed a second straight game; Raiders on bye in Week 13, so his next chance is Week 14."],
   ["SF","Brock Purdy (mid-ankle sprain) sat and Mac Jones beat Seattle; the team will not know about Sunday at the Giants (49ers −6) until he tries to practice. Evans and Kittle produced with Jones."],
-  ["CIN","Tee Higgins was inactive Sunday; status for the trip to Cleveland open. Chase and Burrow carried the win over New Orleans."],
+  ["CIN","Joe Burrow came out of Sunday with a mild medial ankle sprain and is expected to play at Cleveland, where Shedeur Sanders now starts for the Browns after Deshaun Watson’s season-ending knee injury. Tee Higgins is still sidelined and less certain."],
   ["NE","Rhamondre Stevenson scored four touchdowns against the Chargers; A.J. Brown (hamstring) sat. Bills visit Sunday."],
   ["LAR","Blake Corum ran for 184 yards on Wednesday night with Kyren Williams (toe) limited; Chiefs visit Thursday night."],
   ["PIT","Mason Rudolph started Friday after Aaron Rodgers was released; Steelers host the Texans Sunday night."],
   ["CAR","Panthers scored 38 at Tampa Bay on Monday night; Buccaneers D gave up 38 and lots of yards. Panthers at Minnesota Sunday."],
-  ["DEN","J.K. Dobbins returns from suspension; Broncos host Miami Sunday."]
+  ["DEN","J.K. Dobbins was waived Wednesday after his one-game suspension; RJ Harvey and Jaleel McLaughlin split the backfield. Broncos host Miami Sunday as 15-point favorites."]
 ];
 var INJ_LIST = [
   ["Ruled out (final designations, Friday)",[
@@ -2497,7 +2504,7 @@ GRID.trim().split("\n").forEach(function (line) {
   SCHEDULE[t[0]] = arr; SCHED_HOME[t[0]] = hm;
 });
 /* Last week a player is expected to miss (inclusive). Based on reported timelines. */
-var OUT_THRU = {"puka-nacua":17,"ricky-pearsall":17,"drake-maye":17,"christian-kirk":14,"wan-dale-robinson":17,"michael-wilson":17,"malik-willis":13,"lamar-jackson":17,"jalen-hurts":17,"jaxson-dart":17,"tyler-huntley":17,"gardner-minshew":17,"terry-mclaurin":17,"jaylin-noel":17,"tyrone-tracy-jr":13,"jeremiyah-love":13,"rj-harvey":13,"romeo-doubs":13,"jalen-mcmillan":13,"tank-bigsby":13,"alec-pierce":13,"dameon-pierce":13};
+var OUT_THRU = {"puka-nacua":17,"ricky-pearsall":17,"drake-maye":17,"christian-kirk":14,"wan-dale-robinson":17,"michael-wilson":17,"malik-willis":13,"lamar-jackson":17,"jalen-hurts":17,"jaxson-dart":17,"tyler-huntley":17,"gardner-minshew":17,"terry-mclaurin":17,"jaylin-noel":17,"tyrone-tracy-jr":13,"jeremiyah-love":13,"rj-harvey":13,"romeo-doubs":13,"jalen-mcmillan":13,"tank-bigsby":13,"alec-pierce":13,"dameon-pierce":13,"deshaun-watson":17,"a-j-brown":16,"colston-loveland":14,"j-k-dobbins":13};
 /* Carries per game where I found a sourced figure */
 var CARRIES = { "jahmyr-gibbs":{ v:22.3, n:"RotoWire, through Week 7 (27.3 touches per game through Week 7 per RotoBaller)" }, "derrick-henry":{ v:21.0, n:"RotoWire, through Week 7" },
   "kenneth-walker-iii":{ v:20.0, n:"RotoWire, through Week 7" }, "jonathan-taylor":{ v:20.0, n:"RotoWire, through Week 7" }, "christian-mccaffrey":{ v:12.0, n:"RotoWire, through Week 7 (he also leads backs in targets)" },
@@ -5527,11 +5534,11 @@ function expectedPlays(team) {
 function slatePaceRank(team) { var g = Object.keys(SCHED).filter(function (t) { return SCHED[t].home; }).map(function (t) { var e = expectedPlays(t); return e ? e.total : 0; }).sort(function (a, b) { return b - a; }); var e = expectedPlays(team); return e ? { rank: g.indexOf(e.total) + 1, n: g.length } : null; }
 /* ---------- INJURY FEED for your roster (status, as-of date, what changed) ---------- */
 var INJ_LOG = [];   // entries {d: "YYYY-MM-DD", id, s, n}; appended on each data update so changes can be shown
-var INJ_PREV = {};
+var INJ_PREV = {"parker-washington":"QUESTIONABLE","brock-purdy":"QUESTIONABLE","christian-watson":"QUESTIONABLE","kenneth-walker-iii":"QUESTIONABLE"};
 var INJ_THU = {};
 var INJ_WED = {};
 function injLogSeed() { if (INJ_LOG.length) return; Object.keys(INJ_PREV).forEach(function (id) { INJ_LOG.push({ d: "2026-11-24", id: id, s: INJ_PREV[id], n: "Monday and Tuesday estimated reports." }); }); Object.keys(INJ_WED).forEach(function (id) { INJ_LOG.push({ d: "2026-11-18", id: id, s: INJ_WED[id], n: "Wednesday’s practice report." }); }); Object.keys(INJ_THU).forEach(function (id) { INJ_LOG.push({ d: "2026-11-19", id: id, s: INJ_THU[id], n: "Thursday’s practice report." }); }); Object.keys(INJ).forEach(function (id) { INJ_LOG.push({ d: DATA_DATE, id: id, s: INJ[id].s, n: INJ[id].n }); }); Object.keys(INJ_THU).forEach(function (id) { if (!INJ[id]) INJ_LOG.push({ d: DATA_DATE, id: id, s: "CLEARED", n: "No designation on Friday’s final report; expected to play." }); }); }
-var DATA_DATE = "2026-12-01";
+var DATA_DATE = "2026-12-03";
 function fmtDate(iso) { var d = new Date(iso + "T12:00:00"); return ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."][d.getMonth()] + " " + d.getDate() + " (" + ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()] + ")"; }
 function renderInjuryFeed(rosterIds) {
   injLogSeed();
